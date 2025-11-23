@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vos styles globaux ici */
+
+/* Couches de styles personnalisés */
+
+/* Couche base - Styles fondamentaux */
+@layer base {
+  /* Reset et styles de base pour une cohérence cross-browser */
+  * {
+    box-sizing: border-box; /* Inclut padding et border dans width/height */
+  }
+
+  html {
+    scroll-behavior: smooth; /* Défilement fluide pour les ancres */
+    -webkit-text-size-adjust: 100%; /* Empêche le zoom texte sur iOS */
+    text-size-adjust: 100%; /* Standard pour l'ajustement texte */
+  }
+
+  body {
+    font-feature-settings: 'rlig' 1, 'calt' 1; /* Améliore la lisibilité */
+    -webkit-font-smoothing: antialiased; /* Lissage des polices sur WebKit */
+    -moz-osx-font-smoothing: grayscale; /* Lissage sur Firefox */
+    text-rendering: optimizeLegibility; /* Optimisation du rendu texte */
+  }
+
+  /* Styles pour les sélections de texte */
+  ::selection {
+    @apply bg-blue-600 text-white; /* Sélection en bleu avec texte blanc */
+  }
+
+  /* Scrollbar personnalisée pour Webkit */
+  ::-webkit-scrollbar {
+    width: 8px; /* Largeur de la scrollbar */
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100; /* Fond gris clair */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-blue-500 rounded-full; /* Pouce bleu arrondi */
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-blue-600; /* Bleu plus foncé au survol */
+  }
+
+  /* Focus visible pour l'accessibilité */
+  :focus-visible {
+    @apply outline-2 outline-blue-500 outline-offset-2; /* Outline bleu pour le focus */
+  }
+
+  /* Styles pour les images responsives */
+  img {
+    @apply max-w-full h-auto; /* Images responsives qui gardent leurs proportions */
+  }
+}
+
+/* Couche components - Composants réutilisables */
+@layer components {
+  /* Bouton primaire - Style principal de l'application */
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 
+           hover:from-blue-700 hover:to-purple-700
+           text-white font-semibold py-3 px-6 
+           rounded-lg transition-all duration-300 
+           transform hover:scale-105 
+           focus:ring-4 focus:ring-blue-200 
+           disabled:opacity-50 disabled:cursor-not-allowed 
+           disabled:transform-none;
+    /* Dégradé bleu→violet, animation scale, état focus accessible */
+  }
+
+  /* Bouton secondaire - Style alternatif */
+  .btn-secondary {
+    @apply border-2 border-blue-600 text-blue-600 
+           hover:bg-blue-600 hover:text-white 
+           font-semibold py-3 px-6 rounded-lg 
+           transition-all duration-300 
+           transform hover:scale-105 
+           focus:ring-4 focus:ring-blue-200 
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    /* Bordure bleue, devient plein au survol */
+  }
+
+  /* Bouton outline - Style discret */
+  .btn-outline {
+    @apply border border-gray-300 text-gray-700 
+           hover:border-gray-400 hover:bg-gray-50 
+           font-medium py-2 px-4 rounded-lg 
+           transition-colors duration-200;
+    /* Style minimal pour les actions secondaires */
+  }
+
+  /* Carte produit - Style cohérent pour tous les produits */
+  .card-product {
+    @apply bg-white rounded-xl shadow-sm 
+           border border-gray-200 
+           hover:shadow-xl hover:scale-105 
+           transition-all duration-300 
+           overflow-hidden;
+    /* Ombre légère, animation scale au survol */
+  }
+
+  /* Carte catégorie - Pour les grilles de catégories */
+  .card-category {
+    @apply bg-gradient-to-br from-white to-gray-50 
+           rounded-2xl shadow-md border border-gray-100 
+           hover:shadow-xl hover:scale-105 
+           transition-all duration-300 
+           p-6 text-center;
+    /* Dégradé subtil, arrondis prononcés */
+  }
+
+  /* Badge promotion - Pour les étiquettes de promotion */
+  .badge-promo {
+    @apply bg-gradient-to-r from-red-500 to-orange-500 
+           text-white text-xs font-bold 
+           px-2 py-1 rounded-full 
+           animate-pulse;
+    /* Dégradé rouge→orange avec animation pulsée */
+  }
+
+  /* Badge nouveau - Pour les nouveaux produits */
+  .badge-new {
+    @apply bg-gradient-to-r from-green-500 to-emerald-500 
+           text-white text-xs font-bold 
+           px-2 py-1 rounded-full;
+    /* Dégradé vert pour les nouveautés */
+  }
+
+  /* Input formulaire - Style cohérent pour tous les champs */
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 
+           rounded-lg focus:ring-2 focus:ring-blue-500 
+           focus:border-transparent transition-all duration-200 
+           placeholder-gray-400;
+    /* Style moderne avec focus visible */
+  }
+
+  /* Section container - Pour structurer les pages */
+  .section-container {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 py-12;
+    /* Container responsive avec padding adaptatif */
+  }
+
+  /* Grid produits - Layout responsive pour les produits */
+  .grid-products {
+    @apply grid grid-cols-1 sm:grid-cols-2 
+           lg:grid-cols-3 xl:grid-cols-4 
+           gap-6 md:gap-8;
+    /* Grid responsive de 1 à 4 colonnes */
+  }
+}
+
+/* Couche utilities - Classes utilitaires personnalisées */
+@layer utilities {
+  /* Dégradé de texte - Effet visuel moderne */
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 
+           bg-clip-text text-transparent;
+    /* Texte avec dégradé bleu→violet */
+  }
+
+  /* Ombre portée premium - Pour les éléments importants */
+  .shadow-premium {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    /* Ombre plus prononcée pour l'emphasis */
+  }
+
+  /* Animation fade-in - Pour les apparitions progressives */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  /* Animation slide-up - Pour les éléments qui montent */
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  /* Animation bounce gentle - Rebond subtil */
+  .animate-bounce-gentle {
+    animation: bounceGentle 2s infinite;
+  }
+
+  /* Gradient overlay - Pour les images avec overlay */
+  .gradient-overlay {
+    @apply bg-gradient-to-t from-black/60 to-transparent;
+    /* Overlay dégradé pour la lisibilité du texte sur image */
+  }
+
+  /* Text shadow pour meilleure lisibilité */
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Scroll snap pour les carrousels */
+  .scroll-snap-x {
+    scroll-snap-type: x mandatory;
+  }
+
+  .scroll-snap-start {
+    scroll-snap-align: start;
+  }
+}
+
+/* Animations CSS personnalisées */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Styles d'impression */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Styles pour le mode sombre (préparation future) */
+@media (prefers-color-scheme: dark) {
+  /* Les styles dark mode seront ajoutés ultérieurement */
+}
+
+/* Styles pour les appareils à tactile */
+@media (pointer: coarse) {
+  .btn-primary,
+  .btn-secondary {
+    @apply py-4 px-8; /* Boutons plus grands pour le tactile */
+  }
+}
+
+/* Styles pour les préférences de réduction motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
